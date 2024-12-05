@@ -7,7 +7,7 @@ The Python code developed by the supported modeling team contains the following 
 | function       | description |
 | -------------- | ----------- |
 | [```cpt_inverse_filter(qt, depth, **kwargs)```](cpt_inverse_filter) | Apply Boulanger and DeJong (2018) inverse filter to correct for thin layer effects  |
-| [```cpt_layering(qc1Ncs, Ic, depth, **kwargs)```](cpt_layering) | Apply Hudson et al. (2024) clustering algorithm to identify layers in CPT profile |
+| [```cpt_layering(qc1Ncs, Ic, depth, **kwargs)```](cpt_layering) | Apply Hudson et al. (2023) clustering algorithm to identify layers in CPT profile |
 | [```get_pfs(Ic)```](smt_model) | Computes probability factor for liquefaction susceptibility. Ulmer et al. (2024)  |  
 | [```get_pfts(csrm_hat, crr_hat)```](smt_model) | Computes probability factor for liquefaction triggering conditional on susceptibility. Ulmer et al. (2024) |
 | [```get_pfmt(ztop, Ic)```](smt_model) | Computes probability factor for manifestation of a layer conditional on triggering of the layer. Ulmer et al. (2024)  |
