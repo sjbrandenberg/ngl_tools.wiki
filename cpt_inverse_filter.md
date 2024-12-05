@@ -183,3 +183,5 @@ ax[1].set_xlabel(r'$q_t$')
 ax[2].set_xlabel(r'$q_t$')
 ax[0].invert_yaxis()
 ```
+
+[[https://github.com/sjbrandenberg/ngl_tools/blob/main/images/cpt_inverse_filter.png|alt=plot of inverse-filtered data]]
