@@ -1,8 +1,6 @@
-Welcome to the ngl_tools wiki!
-
 # smt
 
-The supported modeling team developed a Python code that contains the following functions.
+The Python code developed by the supported modeling team contains the following functions primary functions. These functions use helper functions documented on the corresponding wiki pages.
  
 | function       | description |
 | -------------- | ----------- |
