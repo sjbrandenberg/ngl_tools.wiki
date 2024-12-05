@@ -1,4 +1,4 @@
-The SMT modeling team developed probabilistic susceptibility, triggering, and manifestation models that are implemented using the functions below.
+The SMT modeling team developed probabilistic susceptibility, triggering, and manifestation models that are implemented using the functions below. The SMT model is described by [Ulmer et al. (2024)](references)
 
 | function              | description |
 | --------------------- | ----------- |
@@ -24,10 +24,6 @@ The functions developed by the SMT use the following helper functions.
 # get_pfs(Ic)  
 
 This function computes the probability of liquefaction susceptibility conditioned on soil behavior type index. Equations are from Ulmer et al. (2024).
-
-## Citation
-
-Ulmer, K.J., Hudson, K.S., Brandenberg, S.J., Zimmaro, P., Pretell, R., Carlton, B., Kramer, S.L., and Stewart, J.P. (2024). "Next generation liquefaction models for susceptibility, triggering, and manifestation." U.S. Nuclear Regulatory Commission.  
 
 ## Parameters
 
@@ -124,10 +120,6 @@ This function returns the probability of manifestation of a profile. Equations a
 
 This function computes fines content from soil behavior type index following the method by Hudson et al. (2024).
 
-## Citation
-
-Hudson, K. S., Ulmer, K., Zimmaro, P., Kramer, S. L., Stewart, J. P., and Brandenberg, S. J. (2024). "Relationship Between Fines Content and Soil Behavior Type Index at Liquefaction Sites." Journal of Geotechnical and Geoenvironmental Engineering, 150(5). [link](https://doi.org/10.1061/JGGEFK.GTENG-12146)
-
 ## Parameters  
 
 | argument | format | description |
@@ -150,11 +142,8 @@ Hudson, K. S., Ulmer, K., Zimmaro, P., Kramer, S. L., Stewart, J. P., and Brande
 
 # get_Ic_Qtn_Fr(qt, fs, sigmav, sigmavp, pa=101.325, maxiter=30)
 
-This function computes Ic, Qtn, Fr, qc1N, and qc1Ncs. Iterations are required to solve for these parameters because relationships among Ic, Qtn, Fr, qc1N, and qc1Ncs are implicit. Equations are from Robertson (2016).
+This function computes Ic, Qtn, Fr, qc1N, and qc1Ncs. Iterations are required to solve for these parameters because relationships among Ic, Qtn, Fr, qc1N, and qc1Ncs are implicit. Equations are from [Robertson (2016)](references).
 
-## Citation
-
-Robertson, P.K. “CPT-based SBT Classification System—An Update.” (2016). Canadian Geotechnical Journal. Vol. 53, No. 12. pp. 1,910–1,927. [link](http://dx.doi.org/10.1139/cgj-2016-0044)
 ## Parameters  
 
 | argument | format | description |
@@ -183,10 +172,7 @@ Robertson, P.K. “CPT-based SBT Classification System—An Update.” (2016). C
 
 # get_qc1N_qc1Ncs(qt, fs, sigmav, sigmavp, FC, pa=101.325, maxiter=30)
 
-This function computes qc1N, and qc1Ncs. Iterations are required to solve for these parameters. The equations are implicit because the stress normalization exponent depends on the fines correction. Equations used herein are from Boulanger and Idriss (2016).
-
-## Citation
-Boulanger, R.W. and I.M. Idriss. “CPT-Based Liquefaction Triggering Procedure.” Journal of Geotechnical and Geoenvironmental Engineering. Vol. 142, No. 2. 2016. [link](https://doi.org/10.1061/(ASCE)GT.1943-5606.0001388)
+This function computes qc1N, and qc1Ncs. Iterations are required to solve for these parameters. The equations are implicit because the stress normalization exponent depends on the fines correction. Equations used herein are from [Boulanger and Idriss (2016)](references).
 
 ## Parameters  
 
@@ -216,11 +202,7 @@ Boulanger, R.W. and I.M. Idriss. “CPT-Based Liquefaction Triggering Procedure.
 
 # box_cox(x, lam)  
 
-This function computes the Box-Cox transformation of a variable following Box and Cox (1964).
-
-## Citation
-
-G.E.P. Box and D.R. Cox, “An Analysis of Transformations”, Journal of the Royal Statistical Society B, 26, 211-252 (1964). [link](https://doi.org/10.1111/j.2517-6161.1964.tb00553.x)
+This function computes the Box-Cox transformation of a variable following [Box and Cox (1964)](references).
 
 ## Parameters
 
@@ -244,11 +226,7 @@ G.E.P. Box and D.R. Cox, “An Analysis of Transformations”, Journal of the Ro
 
 # inv_box_cox(x_hat, lam)  
 
-This function computes the inverse Box-Cox transformation of a variable following Box and Cox (1964).
-
-## Citation
-
-G.E.P. Box and D.R. Cox, “An Analysis of Transformations”, Journal of the Royal Statistical Society B, 26, 211-252 (1964). [link](https://doi.org/10.1111/j.2517-6161.1964.tb00553.x)
+This function computes the inverse Box-Cox transformation of a variable following [Box and Cox (1964)](references).
 
 ## Parameters
 
@@ -272,13 +250,7 @@ G.E.P. Box and D.R. Cox, “An Analysis of Transformations”, Journal of the Ro
 
 # get_crr_hat(qc1Ncs)  
 
-This function computes the Box-Cox transformed value of cyclic resistance ratio based on overburden- and fines-corrected cone tip resistance. **qc1Ncs** is converted to relative density using equations from Idriss and Boulanger (2008), and cyclic resistance is computed using equations from Ulmer et al. (2024).
-
-## Citation
-
-Idriss, I. M., and Boulanger, R. W. (2008). Soil liquefaction during earthquakes. Monograph MNO-12, Earthquake Engineering Research Institute, Oakland, CA, 261 pp.
-
-Ulmer, K.J., Hudson, K.S., Brandenberg, S.J., Zimmaro, P., Pretell, R., Carlton, B., Kramer, S.L., and Stewart, J.P. (2024). "Next generation liquefaction models for susceptibility, triggering, and manifestation." U.S. Nuclear Regulatory Commission.  
+This function computes the Box-Cox transformed value of cyclic resistance ratio based on overburden- and fines-corrected cone tip resistance. **qc1Ncs** is converted to relative density using equations from [Idriss and Boulanger (2008)](references), and cyclic resistance is computed using equations from [Ulmer et al. (2024)](references).
 
 ## Parameters
 
@@ -301,7 +273,7 @@ Ulmer, K.J., Hudson, K.S., Brandenberg, S.J., Zimmaro, P., Pretell, R., Carlton,
 
 # get_csrm(amax, m, sigmav, sigmavp, depth, qc1Ncs, pa=101.325)
 
-This function returns magnitude- and overburden corrected cyclic stress ratio. Depth-reduction factor, $r_d$ is from Lasley et al. (2016), magnitude scaling factor, $MSF$, is from Lasley et al. (2017), and overburden correction factor, $K_\sigma$, is from Ulmer et al. (2024).
+This function returns magnitude- and overburden corrected cyclic stress ratio. Depth-reduction factor, $r_d$ is from [Lasley et al. (2016)](references), magnitude scaling factor, $MSF$, is from [Lasley et al. (2017)](references), and overburden correction factor, $K_\sigma$, is from [Ulmer et al. (2024)](references).
 
 ## Parameters
 
