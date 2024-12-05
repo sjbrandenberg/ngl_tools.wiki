@@ -18,7 +18,8 @@ The functions developed by the SMT use the following helper functions.
 | [```inv_box_cox(x_hat, lam)```](#inv_box_coxx_hat-lam) | Computes inverse Box-Cox transform |
 | [```get_crr_hat(qc1Ncs)```](#get_crr_hatqc1ncs) | Computes Box-Cox transformed cyclic resistance ratio |
 | [```get_csrm(amax, m, sigmav, sigmavp, depth, qc1Ncs, pa=101.325)```](get_csrmamax-m-sigmav-sigmavp-depth-qc1ncs-pa101325) | Computes cyclic stress ratio corrected for magnitude and overburden |
-
+> [!NOTE]
+> For Box-Cox transforms, **lam** = -0.361 for CSR and CRR, and **lam** = 1.226 for relative density, $D_R$. 
 
 
 # get_pfs(Ic)  
