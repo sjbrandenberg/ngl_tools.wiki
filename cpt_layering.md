@@ -9,7 +9,6 @@ A function that uses the agglomerative clustering algorithm by [Hudson et al. (2
 | **qc1Ncs**   | Numpy array, dtype=float | overburden- and fines-corrected cone tip resistance |
 | **Ic**       | Numpy array, dtype=float | soil behavior type index |
 | **depth**    | Numpy array, dtype=float | depth to cpt measurement point |
-| **<dGWT\>**     | float | depth to groundwater table |
 | **<Nmin\>** | integer | minimum number of layers. optional. default = 1. |
 | **<Nmax\>** | integer | maximum number of layers. optional. default = None |
 | **<tref\>** | float | constant used to define layer thickness parameter in cost function. optional. default = 0.5 |
