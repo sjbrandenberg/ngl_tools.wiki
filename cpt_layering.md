@@ -70,10 +70,11 @@ ax[0].legend()
 
 ### Applied to real CPT data
 
-Link to data file 
-[example_cpt.csv](https://github.com/sjbrandenberg/ngl_tools/blob/main/examples/example_cpt.csv)
+To download the files below, right click the link and use "Save File As".
+Data file 
+[example_cpt.csv](https://raw.githubusercontent.com/sjbrandenberg/ngl_tools/refs/heads/main/examples/example_cpt.csv)
 
-Link to Jupyter notebook
+Jupyter notebook
 [cpt_inverse_filter.ipynb](https://raw.githubusercontent.com/sjbrandenberg/ngl_tools/refs/heads/main/examples/cpt_inverse_filter.ipynb)
 
 ```python
