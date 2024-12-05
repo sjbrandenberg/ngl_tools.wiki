@@ -1,11 +1,6 @@
 # cpt_layering(qc1Ncs, Ic, depth, **kwargs)
 
-A function that uses the agglomerative clustering algorithm by Hudson et al. (2023) to automatically identify spatially contiguous soil layers with similar q<sub>c1Ncs</sub> and I<sub>c</sub> values. The algorithm automatically selects the number of layers, and returns the depths at the top and bottom of each layer, along with the corresponding q<sub>c1Ncs</sub> and I<sub>c</sub> values. Details are contained in the paper cited below.
-
-## Citation  
-Hudson, K. S., Ulmer, K., Zimmaro, P., Kramer, S. L., Stewart, J. P., and Brandenberg, S. J. (2023). 
-  "Unsupervised Machine Learning for Detecting Soil Layer Boundaries from Cone Penetration Test Data." 
-  Earthquake Engineering and Structural Dynamics, 52(11). [link](https://doi.org/10.1002/eqe.3961)
+A function that uses the agglomerative clustering algorithm by [Hudson et al. (2023)](references) to automatically identify spatially contiguous soil layers with similar q<sub>c1Ncs</sub> and I<sub>c</sub> values. The algorithm automatically selects the number of layers, and returns the depths at the top and bottom of each layer, along with the corresponding q<sub>c1Ncs</sub> and I<sub>c</sub> values. Details are contained in the paper cited below.
 
 ## Parameters
 
