@@ -70,7 +70,8 @@ ax[0].legend()
 
 ### Applied to real CPT data
 
-To download the files below, right click the link and use "Save File As".
+To download the files below, right click the link and use "Save Link As".  
+
 Data file 
 [example_cpt.csv](https://raw.githubusercontent.com/sjbrandenberg/ngl_tools/refs/heads/main/examples/example_cpt.csv)
 
