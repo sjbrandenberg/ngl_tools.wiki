@@ -14,12 +14,12 @@ The functions developed by the SMT use the following helper functions.
 | [```get_FC_from_Ic(Ic, epsilon=0.0)```](#get_fc_from_icic-epsilon00) | Computes fines content from soil behavior type index following the method by Hudson et al. (2024) |
 | [```get_Ic_Qtn_Fr(qt, fs, sigmav, sigmavp, pa=101.325, maxiter=30)```](#get_ic_qtn_frqt-fs-sigmav-sigmavp-pa101325-maxiter30) | computes soil behavior type index, **Ic**, overburden-corrected dimensionless cone tip resistance, **Qtn**, and dimensionless friction ratio, **Fr** |
 | [```get_qc1N_qc1Ncs(qt, fs, sigmav, sigmavp, FC, pa=101.325, maxiter=30)```](#get_qc1n_qc1ncsqt-fs-sigmav-sigmavp-fc-pa101325-maxiter30) | computes overburden-corrected dimensionless cone tip resistance **qc1N** that uses **qc1Ncs** to set exponent for overburden correction, and overburden- and fines-corrected cone tip resistance **qc1Ncs** |
-| [```box_cox(x, lam)```](#box_coxx-lam) | Computes Box-Cox transform |
-| [```inv_box_cox(x_hat, lam)```](#inv_box_coxx_hat-lam) | Computes inverse Box-Cox transform |
+| [```box_cox(x, lam)```](#box_coxx-lam) | Computes Box-Cox transform. $\hat{x} = \frac{x^\lambda - 1.0}{\lambda}$ |
+| [```inv_box_cox(x_hat, lam)```](#inv_box_coxx_hat-lam) | Computes inverse Box-Cox transform $x = \left(\hat{x} \cdot \lambda + 1.0\right)^{\frac{1.0}{\lambda}}$ |
 | [```get_crr_hat(qc1Ncs)```](#get_crr_hatqc1ncs) | Computes Box-Cox transformed cyclic resistance ratio |
 | [```get_csrm(amax, m, sigmav, sigmavp, depth, qc1Ncs, pa=101.325)```](get_csrmamax-m-sigmav-sigmavp-depth-qc1ncs-pa101325) | Computes cyclic stress ratio corrected for magnitude and overburden |
 > [!NOTE]
-> For Box-Cox transforms, **lam** = -0.361 for CSR and CRR, and **lam** = 1.226 for relative density, $D_R$. 
+> For Box-Cox transforms, $\lambda_{CSR} = -0.361$ for CSR and CRR, and $\lambda_{DR} = 1.226$ for relative density. 
 
 
 # get_pfs(Ic)  
