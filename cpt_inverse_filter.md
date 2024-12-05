@@ -1,10 +1,6 @@
 # cpt_inverse_filter(qt, depth, **kwargs)
 
-This function implements the thin-layer correction algorithm by Boulanger and DeJong (2018) to inverse-filter cone penetration test data to account for the effects of layering on measured CPT resistance.
-
-## Citation  
-Boulanger, R.W. and DeJong, J.T. (2018). 'Inverse filtering procedure to correct cone penetration data for thin-layer and transition effects.' 
-  Cone Penetration Testing 2018 - Hicks, Pisano & Peuchen (Eds). 2018 Delft University of Technology, The Netherlands, ISBN 978-1-138-58449-5.
+This function implements the thin-layer correction algorithm by [Boulanger and DeJong (2018)](references) to inverse-filter cone penetration test data to account for the effects of layering on measured CPT resistance.
 
 ## Parameters
 | argument | format | description |
@@ -70,8 +66,7 @@ This function performs the convolution operation between the CPT tip resistance 
 
 ## remove_interface_function(qtrial, depth, rate_lim, dc)
 
-This function identifies layer interfaces and transition zones and sharpens the cone profile following
-  the procedure described by Boulanger and DeJong (2018).
+This function identifies layer interfaces and transition zones and sharpens the cone profile following the procedure described by [Boulanger and DeJong (2018)](references).
   
 ### Parameters
 
