@@ -74,7 +74,7 @@ Link to data file
 [example_cpt.csv](https://github.com/sjbrandenberg/ngl_tools/blob/main/examples/example_cpt.csv)
 
 Link to Jupyter notebook
-[cpt_inverse_filter.ipynb](https://github.com/sjbrandenberg/ngl_tools/blob/main/examples/cpt_inverse_filter.ipynb)
+[cpt_inverse_filter.ipynb](https://raw.githubusercontent.com/sjbrandenberg/ngl_tools/refs/heads/main/examples/cpt_inverse_filter.ipynb)
 
 ```python
 import numpy as np
