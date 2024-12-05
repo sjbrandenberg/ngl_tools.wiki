@@ -1,0 +1,1 @@
+Hudson, K. S., Ulmer, K., Zimmaro, P., Kramer, S. L., Stewart, J. P., and Brandenberg, S. J. (2024). "Relationship Between Fines Content and Soil Behavior Type Index at Liquefaction Sites." Journal of Geotechnical and Geoenvironmental Engineering, 150(5)
