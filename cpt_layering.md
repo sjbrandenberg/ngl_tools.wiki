@@ -26,7 +26,7 @@ Hudson, K. S., Ulmer, K., Zimmaro, P., Kramer, S. L., Stewart, J. P., and Brande
 
 ## Returns 
 
-| argument | format | description |
+| variable | format | description |
 | -------- | ------ | ----------- |
 | **ztop**   | Numpy array, dtype=float | depth to top of each layer |
 | **zbot**       | Numpy array, dtype=float | depth to bottom of each layer |
