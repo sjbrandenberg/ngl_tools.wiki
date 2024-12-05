@@ -4,8 +4,8 @@ Welcome to the ngl_tools wiki!
 
 The supported modeling team developed a Python code that contains the following functions.
  
-| function | description |
-| -------- | ----------- |
+| function       | description |
+| -------------- | ----------- |
 | [```cpt_inverse_filter(**kwargs)```](#cpt_inverse_filterkwargs) | Compute q<sub>t,inv</sub>, f<sub>s,inv</sub>, and I<sub>c,inv</sub>  |
 | [```convolve(*args)```](#convolveargs) | Convolve trial tip resistance profile with filter and return convolved profile |
 | [```remove_interface_function(*args)```](#remove_interface_functionargs) | Identify layer interfaces and sharpen cone profile |
@@ -85,37 +85,4 @@ A function to smooth the cone data. This function is called by cpt_inverse_filte
   
   outputs:  
   smooth_y = Numpy array of smoothed values.  
-
-## cpt_layering(*args)
-
-A function that uses the agglomerative clustering algorithm by Hudson et al. (2023) to automatically identify spatially contiguous soil layers with similar q<sub>c1Ncs</sub> and I<sub>c</sub> values.
-  
-Hudson, K. S., Ulmer, K., Zimmaro, P., Kramer, S. L., Stewart, J. P., and Brandenberg, S. J. (2023). 
-  "Unsupervised Machine Learning for Detecting Soil Layer Boundaries from Cone Penetration Test Data." 
-  Earthquake Engineering and Structural Dynamics, 52(11). [link](https://doi.org/10.1002/eqe.3961)
-  
-| argument | format | description |
-| -------- | ------ | ----------- |
-| **qc1Ncs**   | Numpy array, dtype=float | overburden- and fines-corrected cone tip resistance |
-| **Ic**       | Numpy array, dtype=float | soil behavior type index |
-| **depth**    | Numpy array, dtype=float | depth to cpt measurement point |
-| **dGWT**     | float | depth to groundwater table |
-| **num_layers** | integer | number of layers. optional. default = None. |
-| **tknob** | float | constant used to define layer thickness parameter in cost function. optional. default = 0.5 |
-
-> [!NOTE]
-> If num_layers = None, the optimal number of layers is selected automatically based on a cost function that balances the distortion score with the desired layer thickness specified by the tknob parameter.
-
-`returns`   
-**ztop: Numpy array**  
->Depths to the tops of the layers.  
-  
-**zbot : Numpy array**  
->Depths to the bottoms of the layers.  
-  
-**qc1Ncs_lay: = Numpy array** 
->qc1Ncs values for the layers.  
-
-**Ic_lay: Numpy array** 
->soil behavior type index values for the layers.
 
