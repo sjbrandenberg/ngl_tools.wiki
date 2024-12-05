@@ -10,7 +10,7 @@ The supported modeling team developed a Python code that contains the following 
 | [```convolve(*args)```](#convolveargs) | Convolve trial tip resistance profile with filter and return convolved profile |
 | [```remove_interface_function(*args)```](#remove_interface_functionargs) | Identify layer interfaces and sharpen cone profile |
 | [```smooth_function(*args)```](#smooth_functionargs) | Apply smoothing to cone data |
-| [```cpt_layering(*args)```](cpt_layering) | Use clustering to identify layers in CPT profile |
+| [```cpt_layering(qc1Ncs, Ic, depth, **kwargs)```](cpt_layering) | Use clustering to identify layers in CPT profile |
 
 
 ## cpt_inverse_filter(**kwargs)
