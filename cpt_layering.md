@@ -142,3 +142,4 @@ ax[3].plot(interleave(qc1Ncs_lay,qc1Ncs_lay), interleave(ztop,zbot), color='blac
 ax[0].invert_yaxis()
 ax[2].set_xlim(1,4)
 ```
+[[https://github.com/sjbrandenberg/ngl_tools/blob/main/images/cpt_layering2.png|alt=plot of clustered data]]
