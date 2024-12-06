@@ -420,3 +420,5 @@ ax[2].legend(loc='lower center', bbox_to_anchor=(0.5,-0.3), ncol=3, fancybox=Tru
 ax[4].legend(loc='lower center', bbox_to_anchor=(3.0, -0.3), ncol=2, fancybox=True, shadow=True)
 fig.suptitle(r'$P[M_P]$ = ' + str(np.round(pmp*100, 1)) + ' %')
 ```
+
+[[https://github.com/sjbrandenberg/ngl_tools/blob/main/images/ngl_tools_example.png|alt=plot of ngl_tools example]]
