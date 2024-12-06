@@ -421,4 +421,4 @@ ax[4].legend(loc='lower center', bbox_to_anchor=(3.0, -0.3), ncol=2, fancybox=Tr
 fig.suptitle(r'$P[M_P]$ = ' + str(np.round(pmp*100, 1)) + ' %')
 ```
 
-[[https://github.com/sjbrandenberg/ngl_tools/blob/main/images/ngl_tools_example.png|alt=plot of ngl_tools example]]
+[[https://github.com/sjbrandenberg/ngl_tools/blob/main/images/smt_model.png|alt=plot of ngl_tools example]]
