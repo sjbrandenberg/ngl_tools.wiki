@@ -107,7 +107,7 @@ This function returns the probability of manifestation of a profile. Equations a
 | **t**       | Numpy array [dtype=float] | Layer thickness in meters |
 
 ## Returns
-| argument | format | description |
+| variable | format | description |
 | -------- | ------ | ----------- |
 | **pmp**    | float | Probability of manifestation of the profile in percent |
 
