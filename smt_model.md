@@ -2,7 +2,7 @@ The SMT modeling team developed probabilistic susceptibility, triggering, and ma
 
 | function              | description |
 | --------------------- | ----------- |
-| [```smt_model(depth, qt, fs, amax, m, pa=101.325, **kwargs)'''](#smt_model) | Computes probabilities of susceptibility, triggering, and manifestation |
+| [```smt_model(depth, qt, fs, amax, m, pa=101.325, **kwargs)```](#smt_modeldepth-qt-fs-amax-m-pa101325-kwargs) | Computes probabilities of susceptibility, triggering, and manifestation |
 | [```get_pfs(Ic)```](#get_pfsic) | Computes probability factor for liquefaction susceptibility |  
 | [```get_pfts(csrm_hat, crr_hat)```](#get_pftscsrm_hat-crr_hat) | Computes probability factor for liquefaction triggering conditional on susceptibility |
 | [```get_pfmt(ztop, Ic)```](#get_pfmtztop-ic) | Computes probability factor for manifestation of a layer conditional on triggering of the layer |
