@@ -2,6 +2,7 @@ The SMT modeling team developed probabilistic susceptibility, triggering, and ma
 
 | function              | description |
 | --------------------- | ----------- |
+| [```smt_model(depth, qt, fs, amax, m, pa=101.325, **kwargs)'''](#smt_model) | Computes probabilities of susceptibility, triggering, and manifestation |
 | [```get_pfs(Ic)```](#get_pfsic) | Computes probability factor for liquefaction susceptibility |  
 | [```get_pfts(csrm_hat, crr_hat)```](#get_pftscsrm_hat-crr_hat) | Computes probability factor for liquefaction triggering conditional on susceptibility |
 | [```get_pfmt(ztop, Ic)```](#get_pfmtztop-ic) | Computes probability factor for manifestation of a layer conditional on triggering of the layer |
@@ -20,6 +21,29 @@ The functions developed by the SMT use the following helper functions.
 | [```get_csrm(amax, m, sigmav, sigmavp, depth, qc1Ncs, pa=101.325)```](get_csrmamax-m-sigmav-sigmavp-depth-qc1ncs-pa101325) | Computes cyclic stress ratio corrected for magnitude and overburden |
 > [!NOTE]
 > For Box-Cox transforms, $\lambda_{CSR} = -0.361$ for CSR and CRR, and $\lambda_{DR} = 1.226$ for relative density. 
+
+
+# smt_model(depth, qt, fs, amax, m, pa=101.325, **kwargs)
+
+This function computes the probabilities of susceptibility, triggering, and manifestation and returns a tuple of relevant quantities. Equations are from Ulmer et al. (2024).
+
+## Parameters
+
+| argument | format | description |
+| -------- | ------ | ----------- |
+| **depth** | Numpy array [dtype = float] | Depth values. |
+| **qt**  | Numpy array [dtype = float] | Cone tip resistance values in same units as pa. |
+| **fs** | Numpy array [dtype = float] | Cone sleeve friction values in same units as pa. |
+| **amax** | float | Maximum horizontal surface acceleration in g. |
+| **m** | float | Earthquake magnitude. |
+| **pa** | float | Atmospheric pressure. Optional. Default = 101.325 kPa. |
+
+
+## Returns  
+
+| variable | format | description |
+| -------- | ------ | ----------- |
+| **pfs**   | float or Numpy array [dtype = float] | Probability factor for susceptibility.  |
 
 
 # get_pfs(Ic)  
