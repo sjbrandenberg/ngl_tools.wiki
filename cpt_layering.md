@@ -16,7 +16,8 @@ A function that uses the agglomerative clustering algorithm by [Hudson et al. (2
 | **<wT\>** | float | weight factor for layer thickness portion of cost function |
 
 > [!NOTE]
-> arguments in \<brackets\> are optional keyword arguments that should be specified like "kwarg=value" as shown in the example. If Nmax = Nmin, the algorithm will use a single number of layers. If Nmax > Nmin, the optimal number of layers will be obtained by incrementing the number of layers, starting at Nmin, until the minimum value of the cost function is reached, or the number of layers is equal to Nmax, whichever occurs first. If Nmax = None, it is set equal to the number of data points.  
+> 1. arguments in \<brackets\> are optional keyword arguments that should be specified like "kwarg=value" as shown in the example.  
+> 2. If Nmax = Nmin, the algorithm will use a single number of layers. If Nmax > Nmin, the optimal number of layers will be obtained by incrementing the number of layers, starting at Nmin, until the minimum value of the cost function is reached, or the number of layers is equal to Nmax, whichever occurs first. If Nmax = None, it is set equal to the number of data points.  
 
 ## Returns 
 
