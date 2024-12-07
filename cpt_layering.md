@@ -71,7 +71,7 @@ ax[1].set_xlabel(r'$I_c$')
 ax[0].invert_yaxis()
 ax[0].legend()
 ```
-[[https://github.com/sjbrandenberg/ngl_tools/blob/main/images/cpt_layering.png|alt=plot of clustered data]]
+[[https://github.com/sjbrandenberg/ngl_tools/blob/main/images/cpt_layering_simple.png|alt=plot of clustered data]]
 
 ### Applied to real CPT data
 
@@ -81,7 +81,7 @@ Data file
 [example_cpt.csv](https://raw.githubusercontent.com/sjbrandenberg/ngl_tools/refs/heads/main/examples/example_cpt.csv)
 
 Jupyter notebook
-[cpt_inverse_filter.ipynb](https://raw.githubusercontent.com/sjbrandenberg/ngl_tools/refs/heads/main/examples/cpt_inverse_filter.ipynb)
+[cpt_inverse_filter.ipynb](https://raw.githubusercontent.com/sjbrandenberg/ngl_tools/refs/heads/main/examples/cpt_layering_profile.ipynb)
 
 ```python
 import numpy as np
@@ -148,4 +148,4 @@ ax[3].plot(interleave(qc1Ncs_lay,qc1Ncs_lay), interleave(ztop,zbot), color='blac
 ax[0].invert_yaxis()
 ax[2].set_xlim(1,4)
 ```
-[[https://github.com/sjbrandenberg/ngl_tools/blob/main/images/cpt_layering2.png|alt=plot of clustered data]]
+[[https://github.com/sjbrandenberg/ngl_tools/blob/main/images/cpt_layering_profile.png|alt=plot of clustered data]]
