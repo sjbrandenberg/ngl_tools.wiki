@@ -366,7 +366,7 @@ Data file
 [example_cpt.csv](https://raw.githubusercontent.com/sjbrandenberg/ngl_tools/refs/heads/main/examples/example_cpt.csv)
 
 Jupyter notebook
-[ngl_tools_example.ipynb](https://raw.githubusercontent.com/sjbrandenberg/ngl_tools/refs/heads/main/examples/ngl_tools_example.ipynb)
+[smt_model_example.ipynb](https://raw.githubusercontent.com/sjbrandenberg/ngl_tools/refs/heads/main/examples/smt_model_example.ipynb)
 
 
 ```python
