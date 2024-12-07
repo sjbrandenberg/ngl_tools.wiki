@@ -372,62 +372,45 @@ Jupyter notebook
 ```python
 import numpy as np
 import matplotlib.pyplot as plt
+from matplotlib.gridspec import GridSpec
 import pandas as pd
 import smt
 
 # Ready example CPT file and extract data into Numpy arrays
 df = pd.read_csv('example_cpt.csv')
 depth = df['depth'].values
-qc = df['qc'].values
+qt = df['qt'].values
 fs = df['fs'].values
 
 # Define earthquake loading conditions
 amax = 0.3
 m = 7.0
-
-# Compute vertical total stress and vertical effective stess. For simplicity, use constant unit weight of 19 kN/m3.
 gamma = 19
-dGWT = 3.0
-sigmav = gamma * depth
-u = 9.81 * (depth - dGWT)
-u[u<0] = 0.0
-sigmavp = sigmav - u
+dGWT = 2.0
 
-# Apply inverse filter and layering algorithm to CPT data
-qt_inv, fs_inv, Ic_inv = smt.cpt_inverse_filter(qc, depth, fs=fs, sigmav=sigmav, sigmavp=sigmavp, low_pass=True, smooth=True, remove_interface=True)
-Ic, Qtn, Fr = smt.get_Ic_Qtn_Fr(qc, fs, sigmav, sigmavp)
-Ic_inv, Qtn_inv, Fr_inv = smt.get_Ic_Qtn_Fr(qt_inv, fs_inv, sigmav, sigmavp)
-FC = smt.get_FC_from_Ic(Ic_inv, 0.0)
-qc1N, qc1Ncs = smt.get_qc1N_qc1Ncs(qc, fs, sigmav, sigmavp, FC)
-qc1N_inv, qc1Ncs_inv = smt.get_qc1N_qc1Ncs(qt_inv, fs_inv, sigmav, sigmavp, FC)
-ztop, zbot, qc1Ncs_lay, Ic_lay = smt.cpt_layering(qc1Ncs_inv, Ic_inv, depth, dGWT=dGWT, Nmin=1, Nmax=None)
-sigmav_lay = np.interp(0.5 * (ztop + zbot), depth, sigmav)
-sigmavp_lay = np.interp(0.5 * (ztop + zbot), depth, sigmavp)
+qt_inv, fs_inv, Ic_inv, FC, qc1Ncs, \
+ztop, zbot, qc1Ncs_lay, Ic_lay, Ksat_lay, \
+pfs, pfts, pft, pfmt, pfm, pmp = smt.smt_model(depth, qt, fs, amax, m, dGWT=dGWT, gamma=gamma)
 
-# Use helper functions to compute necessary quantities. Use layered data.
-# CRR and CSRM for plotting purposes
-crr_hat = smt.get_crr_hat(qc1Ncs_inv)
-crr = smt.inv_box_cox(crr_hat, lambda_CSR)
-csrm = smt.get_csrm(amax, m, sigmav, sigmavp, depth, qc1Ncs_inv)
+fig = plt.figure(figsize=(10,10))
 
-crr_hat_lay = smt.get_crr_hat(qc1Ncs_lay)
-lambda_CSR = -0.361
-lambda_DR = 1.226
-crr_lay = smt.inv_box_cox(crr_hat_lay, lambda_CSR)
-csrm_lay = smt.get_csrm(amax, m, sigmav_lay, sigmavp_lay, 0.5 * (ztop + zbot), qc1Ncs_lay)
-csrm_hat_lay = smt.box_cox(csrm_lay, lambda_CSR)
-Ksat_lay = np.zeros(len(ztop))
-Ksat_lay[ztop>dGWT] = 1.0
-t = zbot - ztop
+gs = GridSpec(2, 12, figure=fig, wspace=0.8)
+ax = []
+ax.append(fig.add_subplot(gs[0, 0:3]))
+ax.append(fig.add_subplot(gs[0, 3:6], sharey=ax[0]))
+ax.append(fig.add_subplot(gs[0, 6:9], sharey=ax[0]))
+ax.append(fig.add_subplot(gs[0, 9:12], sharey=ax[0]))
 
-# Use primary SMT functions to compute probability of profile manifestation
-pfs = smt.get_pfs(Ic_lay)
-pfts = smt.get_pfts(csrm_hat_lay, crr_hat_lay)
-pfmt = smt.get_pfmt(ztop, Ic_lay)
-pml = pfs * pfts * pfmt * Ksat_lay
-pmp = smt.get_pmp(pfmt, pfts, pfs, Ksat, t)
+ax.append(fig.add_subplot(gs[1, 0:2], sharey=ax[0]))
+ax.append(fig.add_subplot(gs[1, 2:4], sharey=ax[0]))
+ax.append(fig.add_subplot(gs[1, 4:6], sharey=ax[0]))
+ax.append(fig.add_subplot(gs[1, 6:8], sharey=ax[0]))
+ax.append(fig.add_subplot(gs[1, 8:10], sharey=ax[0]))
+ax.append(fig.add_subplot(gs[1, 10:12], sharey=ax[0]))
 
-fig, ax = plt.subplots(ncols=10, sharey='row', figsize=(10,4))
+for i, a in enumerate(ax):
+    if((i!=0) and (i!=4)):
+        plt.setp(ax[i].get_yticklabels(), visible=False)
 
 ax[0].plot(qc/1000, depth)
 ax[0].plot(qt_inv/1000, depth)
@@ -437,18 +420,18 @@ ax[2].plot(Ic, depth, label='measured')
 ax[2].plot(Ic_inv, depth, label='inverse filtered')
 ax[3].plot(qc1Ncs, depth)
 ax[3].plot(qc1Ncs_inv, depth)
-ax[4].plot(crr, depth, label=r'$CRR$', c='C2')
-ax[4].plot(csrm, depth, label=r'$CSR_M$', c='C3')
-ax[5].plot(interleave(pfs, pfs), interleave(ztop,zbot))
-ax[5].fill_betweenx(interleave(ztop, zbot), np.zeros(2*len(ztop)), interleave(pfs, pfs), facecolor='C0', alpha=0.2)
-ax[6].plot(interleave(pfts, pfts), interleave(ztop,zbot))
-ax[6].fill_betweenx(interleave(ztop, zbot), np.zeros(2*len(ztop)), interleave(pfts, pfts), facecolor='C0', alpha=0.2)
+ax[4].plot(interleave(pfs, pfs), interleave(ztop,zbot))
+ax[4].fill_betweenx(interleave(ztop, zbot), np.zeros(2*len(ztop)), interleave(pfs, pfs), facecolor='C0', alpha=0.2)
+ax[5].plot(interleave(pfts, pfts), interleave(ztop,zbot))
+ax[5].fill_betweenx(interleave(ztop, zbot), np.zeros(2*len(ztop)), interleave(pfts, pfts), facecolor='C0', alpha=0.2)
+ax[6].plot(interleave(pft, pft), interleave(ztop,zbot))
+ax[6].fill_betweenx(interleave(ztop, zbot), np.zeros(2*len(ztop)), interleave(pft, pft), facecolor='C0', alpha=0.2)
 ax[7].plot(interleave(pfmt, pfmt), interleave(ztop,zbot))
 ax[7].fill_betweenx(interleave(ztop, zbot), np.zeros(2*len(ztop)), interleave(pfmt, pfmt), facecolor='C0', alpha=0.2)
 ax[8].plot(interleave(Ksat_lay, Ksat_lay), interleave(ztop,zbot))
 ax[8].fill_betweenx(interleave(ztop, zbot), np.zeros(2*len(ztop)), interleave(Ksat_lay, Ksat_lay), facecolor='C0', alpha=0.2)
-ax[9].plot(interleave(pml, pml), interleave(ztop,zbot))
-ax[9].fill_betweenx(interleave(ztop, zbot), np.zeros(2*len(ztop)), interleave(pml, pml), facecolor='C0', alpha=0.2)
+ax[9].plot(interleave(pfm, pfm), interleave(ztop,zbot))
+ax[9].fill_betweenx(interleave(ztop, zbot), np.zeros(2*len(ztop)), interleave(pfm, pfm), facecolor='C0', alpha=0.2)
 ax[2].axvspan(1,1.31,alpha=0.3,color='darkorange')
 ax[2].axvspan(1.31,2.05,alpha=0.3,color='peru')
 ax[2].axvspan(2.05,2.6,alpha=0.3,color='palegreen')
@@ -456,16 +439,17 @@ ax[2].axvspan(2.6,2.95,alpha=0.3,color='mediumaquamarine')
 ax[2].axvspan(2.95,3.6,alpha=0.3,color='navy')
 ax[2].axvspan(3.6,4.0,alpha=0.3,color='saddlebrown')
 ax[0].set_ylabel('depth [m]')
+ax[4].set_ylabel('depth [m]')
 ax[0].set_xlabel(r'$q_c$ [MPa]')
 ax[1].set_xlabel(r'$f_s$ [MPa]')
 ax[2].set_xlabel(r'$I_c$ [-]')
 ax[3].set_xlabel(r'$q_{c1Ncs}$ [-]')
-ax[4].set_xlabel(r'$CRR, CSR$')
-ax[5].set_xlabel(r'$PF_S$')
-ax[6].set_xlabel(r'$PF_{T|S}$')
+ax[4].set_xlabel(r'$PF_S$')
+ax[5].set_xlabel(r'$PF_{T|S}$')
+ax[6].set_xlabel(r'$PF_T$')
 ax[7].set_xlabel(r'$PF_{M|T}$')
 ax[8].set_xlabel(r'$K_{sat}$')
-ax[9].set_xlabel(r'$P[M_L]$')
+ax[9].set_xlabel(r'$PF_M$')
 for a in ax:
     a.grid(True, alpha=0.5)
 ax[2].plot(interleave(Ic_lay,Ic_lay), interleave(ztop,zbot), color='black', zorder=2, linewidth=0.5, label='layered')
@@ -477,9 +461,9 @@ ax[6].set_xlim(0.0,1.0)
 ax[7].set_xlim(0.0,1.0)
 ax[8].set_xlim(0.0,1.0)
 ax[9].set_xlim(0.0,1.0)
-ax[2].legend(loc='lower center', bbox_to_anchor=(0.5,-0.3), ncol=3, fancybox=True, shadow=True)
-ax[4].legend(loc='lower center', bbox_to_anchor=(3.0, -0.3), ncol=2, fancybox=True, shadow=True)
-fig.suptitle(r'$P[M_P]$ = ' + str(np.round(pmp*100, 1)) + ' %')
+ax[2].legend(loc='upper center', bbox_to_anchor=(0.9,1.15), ncol=3, fancybox=True, shadow=True)
+#fig.suptitle(r'$P[M_P]$ = ' + str(np.round(pmp*100, 1)) + ' %')
+ax[9].annotate(r'$P[M_P]$=' + str(np.round(pmp*100, 1)) + '%', xy=(0.03,0.03), xycoords='axes fraction')
 ```
 
 [[https://github.com/sjbrandenberg/ngl_tools/blob/main/images/smt_model.png|alt=plot of ngl_tools example]]
