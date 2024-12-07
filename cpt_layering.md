@@ -40,6 +40,9 @@ A function that uses the agglomerative clustering algorithm by [Hudson et al. (2
 
 ### Simplified 3-layer system to illustrate basic features of behavior
 
+Jupyter notebook
+[cpt_layering_simple.ipynb](https://raw.githubusercontent.com/sjbrandenberg/ngl_tools/refs/heads/main/examples/cpt_layering_simple.ipynb)
+
 ```python
 import numpy as np
 import ngl_tools.smt as smt
@@ -81,7 +84,7 @@ Data file
 [example_cpt.csv](https://raw.githubusercontent.com/sjbrandenberg/ngl_tools/refs/heads/main/examples/example_cpt.csv)
 
 Jupyter notebook
-[cpt_inverse_filter.ipynb](https://raw.githubusercontent.com/sjbrandenberg/ngl_tools/refs/heads/main/examples/cpt_layering_profile.ipynb)
+[cpt_layering_profile.ipynb](https://raw.githubusercontent.com/sjbrandenberg/ngl_tools/refs/heads/main/examples/cpt_layering_profile.ipynb)
 
 ```python
 import numpy as np
