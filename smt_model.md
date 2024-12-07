@@ -90,7 +90,7 @@ The function returns a tuple containing the following variables.
 
 # smt_model_fragility(depth, qt, fs, amax, m, pa=101.325, **kwargs)
 
-This function computes the probabilities of susceptibility, triggering, and manifestation and returns a tuple of relevant quantities. It is a wrapper function that parses user inputs, then calls other functions contained in the SMT software package. Equations are from Ulmer et al. (2024).
+This function computes liquefaction fragility defining P[M<sub>P</sub>] as a function of a<sub>max</sub> and **M**. It is a wrapper function that parses user inputs, then calls other functions contained in the SMT software package, and returns a 2D array of P[M<sub>P</sub>] values. Equations are from Ulmer et al. (2024).
 
 ## Arguments
 
@@ -117,10 +117,10 @@ This function computes the probabilities of susceptibility, triggering, and mani
 
 | variable | format | description |
 | -------- | ------ | ----------- |
-| **pmp** | Numpy ndarray [dtype=float] | Probability of profile manifestation. |
+| **pmp** | Numpy ndarray [dtype=float] | Probability of profile manifestation corresponding to arrays of amax and m. |
 
 > [!NOTE]
-> 1. Dimensions of pmp are len(m), len(amax).
+> Dimensions of pmp are (len(m), len(amax)).
 
 
 
@@ -399,7 +399,7 @@ This function returns magnitude- and overburden corrected cyclic stress ratio. D
 | -------- | ------ | ----------- |
 | **csrm**    | Numpy array [dtype = float] | Peak horizontal surface acceleration in g |
 
-# Example
+# Example: smt_model()
 
 To download the files below, right click the link and use "Save Link As".  
 
@@ -508,3 +508,54 @@ ax[9].annotate(r'$P[M_P]$=' + str(np.round(pmp*100, 1)) + '%', xy=(0.03,0.03), x
 ```
 
 [[https://github.com/sjbrandenberg/ngl_tools/blob/main/images/smt_model.png|alt=plot of ngl_tools example]]
+
+
+# Example
+
+To download the files below, right click the link and use "Save Link As".  
+
+Data file 
+[example_cpt.csv](https://raw.githubusercontent.com/sjbrandenberg/ngl_tools/refs/heads/main/examples/example_cpt.csv)
+
+Jupyter notebook
+[smt_model_fragility_example.ipynb](https://raw.githubusercontent.com/sjbrandenberg/ngl_tools/refs/heads/main/examples/smt_model_fragility_example.ipynb)
+
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.gridspec import GridSpec
+import pandas as pd
+import smt
+
+def interleave(v1, v2):
+    vout = np.empty(2 * len(v1), dtype=float)
+    vout[0::2] = v1
+    vout[1::2] = v2
+    return vout 
+    
+# Ready example CPT file and extract data into Numpy arrays
+df = pd.read_csv('example_cpt.csv')
+depth = df['depth'].values
+qt = df['qt'].values
+fs = df['fs'].values
+
+# Define earthquake loading conditions
+amax = np.logspace(-2, 1, 100)
+m = np.asarray([5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0])
+gamma = 19
+dGWT = 2.0
+
+pmp = smt.smt_model_fragility(depth, qt, fs, amax, m, dGWT=dGWT, gamma=gamma)
+fig, ax = plt.subplots()
+for i in range(len(m)):
+    ax.plot(amax, pmp[i], label=m[i])
+ax.set_xscale('log')
+ax.grid(True, alpha=0.5, which='both')
+ax.legend(title='M')
+ax.set_xlabel(r'$a_{max}$ [g]')
+ax.set_ylabel(r'$P[M_P]$')
+ax.set_ylim(-0.05, 1.05)
+```
+
+[[https://github.com/sjbrandenberg/ngl_tools/blob/main/images/smt_model_fragility.png|alt=plot of smt_model_fragility example]]
