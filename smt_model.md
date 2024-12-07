@@ -25,7 +25,7 @@ The functions developed by the SMT use the following helper functions.
 
 # smt_model(depth, qt, fs, amax, m, pa=101.325, **kwargs)
 
-This function computes the probabilities of susceptibility, triggering, and manifestation and returns a tuple of relevant quantities. Equations are from Ulmer et al. (2024).
+This function computes the probabilities of susceptibility, triggering, and manifestation and returns a tuple of relevant quantities. It is a wrapper function that parses user inputs, then calls other functions contained in the SMT software package. Equations are from Ulmer et al. (2024).
 
 ## Arguments
 
