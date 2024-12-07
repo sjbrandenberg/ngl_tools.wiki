@@ -85,6 +85,44 @@ The function returns a tuple containing the following variables.
 > 9. The following output Numpy arrays have the same length as the input Numpy arrays: qt_inv, fs_inv, Ic_inv, FC, qc1Ncs.
 > 10. The following output Numpy arrays have a length equal to the number of layers identified by the layering algorithm: ztop, zbot, qc1Ncs_lay, Ic_lay, Ksat_lay, pfs, pfts, pft, pfmt, pfm. 
 
+
+
+# smt_model_fragility(depth, qt, fs, amax, m, pa=101.325, **kwargs)
+
+This function computes the probabilities of susceptibility, triggering, and manifestation and returns a tuple of relevant quantities. It is a wrapper function that parses user inputs, then calls other functions contained in the SMT software package. Equations are from Ulmer et al. (2024).
+
+## Arguments
+
+| argument | format | description |
+| -------- | ------ | ----------- |
+| **depth** | Numpy array [dtype = float] | Depth values. |
+| **qt**  | Numpy array [dtype = float] | Cone tip resistance values in same units as pa. |
+| **fs** | Numpy array [dtype = float] | Cone sleeve friction values in same units as pa. |
+| **amax** | Numpy array [dtype = float] | Maximum horizontal surface acceleration in g. |
+| **m** | Numpy array [dtype = float] | Earthquake magnitude. |
+| **pa** | float | Atmospheric pressure. Optional. Default = 101.325 kPa. |
+
+## Keyword Arguments (kwargs)
+| kwarg | format | description |
+| -------- | ------ | ----------- |
+| **gamma** | float | Soil total unit weight |
+| **dGWT**  | float | Depth to groundwater table. |
+| **gammaw** | float | Unit weight of water. Optional. Default = 9.81 kN/m<sup>3</sup> |
+| **sigmav** | Numpy array [dtype=float] | Vertical total stress in same units as pa. |
+| **sigmavp** | Numpy array [dtype=float] | Vertical effective stress in same units as pa. |
+| **Ksat** | Numpy array [dtype=float] | Saturation factor to multiply probability of triggering. | 
+
+## Returns  
+
+| variable | format | description |
+| -------- | ------ | ----------- |
+| **pmp** | Numpy ndarray [dtype=float] | Probability of profile manifestation. |
+
+> [!NOTE]
+> 1. Dimensions of pmp are len(m), len(amax).
+
+
+
 # get_pfs(Ic)  
 
 This function computes the probability of liquefaction susceptibility conditioned on soil behavior type index. Equations are from Ulmer et al. (2024).
