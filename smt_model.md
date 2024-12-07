@@ -27,7 +27,7 @@ The functions developed by the SMT use the following helper functions.
 
 This function computes the probabilities of susceptibility, triggering, and manifestation and returns a tuple of relevant quantities. Equations are from Ulmer et al. (2024).
 
-## Parameters
+## Arguments
 
 | argument | format | description |
 | -------- | ------ | ----------- |
@@ -38,13 +38,50 @@ This function computes the probabilities of susceptibility, triggering, and mani
 | **m** | float | Earthquake magnitude. |
 | **pa** | float | Atmospheric pressure. Optional. Default = 101.325 kPa. |
 
+## Keyword Arguments (kwargs)
+| kwarg | format | description |
+| -------- | ------ | ----------- |
+| **gamma** | float | Soil total unit weight |
+| **dGWT**  | float | Depth to groundwater table. |
+| **gammaw** | float | Unit weight of water. Optional. Default = 9.81 kN/m<sup>3</sup> |
+| **sigmav** | Numpy array [dtype=float] | Vertical total stress in same units as pa. |
+| **sigmavp** | Numpy array [dtype=float] | Vertical effective stress in same units as pa. |
+| **Ksat** | Numpy array [dtype=float] | Saturation factor to multiply probability of triggering. | 
 
 ## Returns  
 
+The function returns a tuple containing the following variables.
+
 | variable | format | description |
 | -------- | ------ | ----------- |
-| **pfs**   | float or Numpy array [dtype = float] | Probability factor for susceptibility.  |
+| **qt_inv**   | Numpy array [dtype = float] | Inverse-filtered cone tip resistance. |
+| **fs_inv** | Numpy array [dtype=float] | Inverse-filtered sleeve friction. |
+| **Ic_inv** | Numpy array [dtype=float] | Inverse-filtered soil behavior type index. |
+| **FC** | Numpy array [dtype=float] | Fines content computed from Ic_inv. |
+| **qc1Ncs** | Numpy array [dtype=float] | Overburden- and fines-corrected cone tip resistance. |
+| **ztop** | Numpy array [dtype=float] | Depth to top of layers. |
+| **zbot** | Numpy array [dtype=float] | Depth to bottom of layers. |
+| **qc1Ncs_lay** | Numpy array [dtype=float] | Overburden- and fines-corrected cone tip resistance for layers. |
+| **Ic_lay** | Numpy array [dtype=float] | Soil behavior type index for layers. | 
+| **Ksat_lay** | Numpy array [dtype=float] | Ksat value for layers. |
+| **pfs** | Numpy array [dtype=float] | Probability factor for susceptibility of layers. |
+| **pfts** | Numpy array [dtype=float] | Probability factor for triggering conditioned on susceptibility. |
+| **pft** | Numpy array [dtype=float] | Probability factor for triggering of layers. |
+| **pfmt** | Numpy array [dtype=float] | Probability factor for manifestation conditioned on triggering. |
+| **pfm** | Numpy array [dtype=float] | Probability factor for manifestation of layers. |
+| **pmp** | Float | Probability of profile manifestation. |
 
+> [!NOTE]
+> 1. Either dGWT and gamma must be specified, or sigmav and sigmavp must be specified.  
+> 2. If sigmav, sigmavp, and gamma are specified, gamma is ignored.  
+> 3. If sigmav and sigmavp are specified and dGWT is not specified, dGWT is computed as the deepest point where sigmav = sigmavp.  
+> 4. After the layering algorithm is completed, a layer interface is imposed at dGWT if the following conditions are met: (i) dGWT does not already coincide with a layer interface, (ii) dGWT is below the ground surface, and (iii) dGWT is above the bottom of the profile.  
+> 5. If sigmav, sigmavp, and dGWT are specified, no checks are performed to make sure they are consistent.  
+> 6. If Ksat is not specified, it is be computed as 0.0 above dGWT and 1.0 below dGWT.  
+> 7. If Ksat and dGWT are both specified, no checks are performed to make sure they are consistent.  
+> 8. All input Numpy arrays must have the same length.  
+> 9. The following output Numpy arrays have the same length as the input Numpy arrays: qt_inv, fs_inv, Ic_inv, FC, qc1Ncs.
+> 10. The following output Numpy arrays have a length equal to the number of layers identified by the layering algorithm: ztop, zbot, qc1Ncs_lay, Ic_lay, Ksat_lay, pfs, pfts, pft, pfmt, pfm. 
 
 # get_pfs(Ic)  
 
