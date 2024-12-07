@@ -54,8 +54,10 @@ The function returns a tuple containing the following variables.
 
 | variable | format | description |
 | -------- | ------ | ----------- |
-| **qt_inv**   | Numpy array [dtype = float] | Inverse-filtered cone tip resistance. |
+| **Ic** | Numpy array [dtype=float] | Soil behavior type index |
+| **qt_inv**   | Numpy array [dtype=float] | Inverse-filtered cone tip resistance. |
 | **fs_inv** | Numpy array [dtype=float] | Inverse-filtered sleeve friction. |
+| **qc1Ncs_inv** | Numpy array [dtype=float] | Inverse-filtered overburden- and fines-corrected cone tip resistance. |
 | **Ic_inv** | Numpy array [dtype=float] | Inverse-filtered soil behavior type index. |
 | **FC** | Numpy array [dtype=float] | Fines content computed from Ic_inv. |
 | **qc1Ncs** | Numpy array [dtype=float] | Overburden- and fines-corrected cone tip resistance. |
