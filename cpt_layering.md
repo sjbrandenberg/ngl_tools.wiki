@@ -2,22 +2,27 @@
 
 A function that uses the agglomerative clustering algorithm by [Hudson et al. (2023)](references) to automatically identify spatially contiguous soil layers with similar q<sub>c1Ncs</sub> and I<sub>c</sub> values. The algorithm automatically selects the number of layers, and returns the depths at the top and bottom of each layer, along with the corresponding q<sub>c1Ncs</sub> and I<sub>c</sub> values. Details are contained in the paper cited below.
 
-## Parameters
+## Arguments
 
 | argument | format | description |
 | -------- | ------ | ----------- |
 | **qc1Ncs**   | Numpy array, dtype=float | overburden- and fines-corrected cone tip resistance |
 | **Ic**       | Numpy array, dtype=float | soil behavior type index |
 | **depth**    | Numpy array, dtype=float | depth to cpt measurement point |
-| **<Nmin\>** | integer | minimum number of layers. optional. default = 1. |
-| **<Nmax\>** | integer | maximum number of layers. optional. default = None |
-| **<tref\>** | float | constant used to define layer thickness parameter in cost function. optional. default = 0.5 |
-| **<wD\>** | float | weight factor for distortion score portion of cost function |
-| **<wT\>** | float | weight factor for layer thickness portion of cost function |
+
+## Keyword Arguments (kwargs)
+| keyword argument | format | description |
+| ---------------- | ------ | ----------- |
+| **Nmin**=Nmin | integer | minimum number of layers. optional. default = 1. |
+| **Nmax**=Nmax | integer | maximum number of layers. optional. default = None |
+| **tref**=tref | float | constant used to define layer thickness parameter in cost function. optional. default = 0.5 |
+| **wD**=wD | float | weight factor for distortion score portion of cost function |
+| **wT**=wT | float | weight factor for layer thickness portion of cost function |
 
 > [!NOTE]
-> 1. arguments in \<brackets\> are optional keyword arguments that should be specified like "kwarg=value" as shown in the example.  
-> 2. If Nmax = Nmin, the algorithm will use a single number of layers. If Nmax > Nmin, the optimal number of layers will be obtained by incrementing the number of layers, starting at Nmin, until the minimum value of the cost function is reached, or the number of layers is equal to Nmax, whichever occurs first. If Nmax = None, it is set equal to the number of data points.  
+> 1. Arguments are required and must be specified in order.  
+> 2. Keyword arguments are optional, may be specified in any order, and should be specified like "kwarg=value" as shown in the example.  
+> 3. If Nmax = Nmin, the algorithm will use a single number of layers. If Nmax > Nmin, the optimal number of layers will be obtained by incrementing the number of layers, starting at Nmin, until the minimum value of the cost function is reached, or the number of layers is equal to Nmax, whichever occurs first. If Nmax = None, it is set equal to the number of data points.  
 
 ## Returns 
 
