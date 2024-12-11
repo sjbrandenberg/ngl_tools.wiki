@@ -417,6 +417,12 @@ from matplotlib.gridspec import GridSpec
 import pandas as pd
 import smt
 
+def interleave(v1, v2):
+    vout = np.empty(2 * len(v1), dtype=float)
+    vout[0::2] = v1
+    vout[1::2] = v2
+    return vout 
+    
 # Ready example CPT file and extract data into Numpy arrays
 df = pd.read_csv('example_cpt.csv')
 depth = df['depth'].values
@@ -429,7 +435,7 @@ m = 7.0
 gamma = 19
 dGWT = 2.0
 
-qt_inv, fs_inv, Ic_inv, FC, qc1Ncs, \
+Ic, qt_inv, fs_inv, qc1Ncs_inv, Ic_inv, FC, qc1Ncs, \
 ztop, zbot, qc1Ncs_lay, Ic_lay, Ksat_lay, \
 pfs, pfts, pft, pfmt, pfm, pmp = smt.smt_model(depth, qt, fs, amax, m, dGWT=dGWT, gamma=gamma)
 
@@ -453,7 +459,7 @@ for i, a in enumerate(ax):
     if((i!=0) and (i!=4)):
         plt.setp(ax[i].get_yticklabels(), visible=False)
 
-ax[0].plot(qc/1000, depth)
+ax[0].plot(qt/1000, depth)
 ax[0].plot(qt_inv/1000, depth)
 ax[1].plot(fs/1000, depth)
 ax[1].plot(fs_inv/1000, depth)
