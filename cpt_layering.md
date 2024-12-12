@@ -93,7 +93,7 @@ import pandas as pd
 import requests
 import io
 import matplotlib.pyplot as plt
-import smt
+import ngl_tools.smt as smt
 
 def interleave(v1, v2):
     vout = np.empty(2 * len(v1), dtype=float)
