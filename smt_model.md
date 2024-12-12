@@ -533,12 +533,6 @@ import matplotlib.pyplot as plt
 from matplotlib.gridspec import GridSpec
 import pandas as pd
 import ngl_tools.smt as smt
-
-def interleave(v1, v2):
-    vout = np.empty(2 * len(v1), dtype=float)
-    vout[0::2] = v1
-    vout[1::2] = v2
-    return vout 
     
 # Ready example CPT file and extract data into Numpy arrays
 df = pd.read_csv('example_cpt.csv')
