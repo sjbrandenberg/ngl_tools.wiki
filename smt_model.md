@@ -415,7 +415,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.gridspec import GridSpec
 import pandas as pd
-import smt
+import ngl_tools.smt as smt
 
 def interleave(v1, v2):
     vout = np.empty(2 * len(v1), dtype=float)
@@ -532,7 +532,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.gridspec import GridSpec
 import pandas as pd
-import smt
+import ngl_tools.smt as smt
 
 def interleave(v1, v2):
     vout = np.empty(2 * len(v1), dtype=float)
