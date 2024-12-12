@@ -110,7 +110,7 @@ Jupyter notebook
 # Replicate Figure 5 from Boulanger and DeJong (2018)
 import numpy as np
 import matplotlib.pyplot as plt
-import smt
+import ngl_tools.smt as smt
 
 q_t = []
 zd_vec = []
@@ -202,7 +202,7 @@ import pandas as pd
 import requests
 import io
 import matplotlib.pyplot as plt
-import smt
+import ngl_tools.smt as smt
 
 def interleave(v1, v2):
     vout = np.empty(2 * len(v1), dtype=float)
