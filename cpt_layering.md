@@ -18,6 +18,7 @@ A function that uses the agglomerative clustering algorithm by [Hudson et al. (2
 | **tref**=tref | float | constant used to define layer thickness parameter in cost function. optional. default = 0.5 |
 | **wD**=wD | float | weight factor for distortion score portion of cost function |
 | **wT**=wT | float | weight factor for layer thickness portion of cost function |
+| **averaging**=averaging | integer | 0 = median, 1 = mean for computing qc1Ncs_lay and Ic_lay. default = 0 |
 
 > [!NOTE]
 > 1. Arguments are required and must be specified in order.  
